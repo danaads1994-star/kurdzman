@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+:root {
+  --background: #000b3d;
+  --foreground: #ffffff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* Rudaw Font */
+
+@font-face {
+  font-family: "Rudaw";
+  src: url("/fonts/rudawregular2.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* Base */
+
+html {
+  direction: rtl;
+  scroll-behavior: smooth;
+  scrollbar-width: none; /* Firefox */
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+
+  font-family: "Rudaw", sans-serif;
+
+  direction: rtl;
+
+  margin: 0;
+  padding: 0;
+
+  -ms-overflow-style: none; /* IE & Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+/* Chrome, Edge, Safari */
+
+::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+@keyframes floating {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.floating {
+  animation: floating 3s ease-in-out infinite;
+}
